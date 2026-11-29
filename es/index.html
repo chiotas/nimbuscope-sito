@@ -275,6 +275,7 @@ p { text-wrap: pretty; }
 .m-terra { fill: var(--terra-mappa); }
 .m-zona { fill: var(--oro); fill-opacity: .06; stroke: var(--oro); stroke-opacity: .75; stroke-width: 1.2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 .m-ukv { fill-opacity: .14; stroke-dasharray: 4 3; }
+.m-arome { fill-opacity: .14; stroke-dasharray: 1 3; }
 .m-nome { fill: var(--testo); font: 400 19px var(--testo-font); text-anchor: middle; paint-order: stroke; stroke: var(--notte-2); stroke-width: 4px; stroke-opacity: .6; }
 .m-nome.m-dx { text-anchor: end; }
 .modelli { margin-top: 44px; padding: 0; list-style: none; border-top: 1px solid var(--filo); }
@@ -360,6 +361,10 @@ p { text-wrap: pretty; }
   .passi { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
   .idea-testi { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .mappe { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: end; }
+  .mappe { grid-template-rows: auto auto; row-gap: 0; }
+  .mappa { display: grid; grid-row: span 2; grid-template-rows: subgrid; align-self: stretch; }
+  .mappa > div { align-self: end; }
+  .mappa figcaption { align-self: start; }
   .autore { grid-template-columns: 360px minmax(0, 1fr); gap: 56px; align-items: center; }
   .modelli li { grid-template-columns: 9rem 1fr 6rem minmax(0, 1.4fr); grid-template-areas: "nome chi km zona"; align-items: baseline; }
   .modelli .km { justify-self: start; }
@@ -484,8 +489,8 @@ p { text-wrap: pretty; }
     <div class="riga-pag">
       <div class="app-testa">
         <p class="occhiello">En la app</p>
-        <h2>Un atardecer, cinco vistas</h2>
-        <p class="intro">Cinco formas de leer el mismo amanecer o atardecer. Cambia la hora y todas las vistas la siguen, minuto a minuto.</p>
+        <h2>Un atardecer, seis vistas</h2>
+        <p class="intro">Seis formas de leer el mismo amanecer o atardecer. Cambia la hora y todas las vistas la siguen, minuto a minuto.</p>
       </div>
       <ol class="visuali">
         <li class="visuale">
@@ -522,10 +527,19 @@ p { text-wrap: pretty; }
           </figure>
         </li>
         <li class="visuale">
-          <div class="testo"><span class="n" aria-hidden="true">5</span><h3>Modelos</h3><p>Qué modelo de previsión usa la app en tu punto y qué dicen los demás. Aquí UKV a 2&nbsp;km ve un banco de nubes bajas a 46&nbsp;km que ICON-EU a 7&nbsp;km no ve. <strong>Cambia de modelo y con él cambian el veredicto, los minutos de luz y las nubes del mapa.</strong> Elige uno tú o déjalo en automático, que usa el modelo más fino de los que cubren tu punto. La app también te avisa de cuándo llega la próxima actualización.</p></div>
+          <div class="testo"><span class="n" aria-hidden="true">5</span><h3>Modelos</h3><p>Qué modelo de previsión usa la app en tu punto y qué dicen los demás. Aquí UKV a 2&nbsp;km ve un banco de nubes bajas a 46&nbsp;km que ICON-EU a 7&nbsp;km no ve. <strong>Cambia de modelo y con él cambian el veredicto, los minutos de luz y las nubes del mapa.</strong> Elige uno tú o déjalo en automático, que usa el modelo recomendado para tu punto. La app también te avisa de cuándo llega la próxima actualización.</p></div>
           <figure class="schermo">
             <div class="iphone verso-dx"><div class="vetro"><video muted loop playsinline preload="none" poster="/app/video/05-modelli-poster.webp" aria-label="De UKV a 2 km a ICON-EU a 7 km: el veredicto pasa de bloqueado a sin bloqueo y las nubes del mapa cambian; luego se vuelve al automático">
               <source src="/app/video/05-modelli.webm" type="video/webm"><source src="/app/video/05-modelli.mp4" type="video/mp4">
+            </video></div></div>
+            <button class="gioca" type="button" hidden aria-label="Reproducir el vídeo"><svg class="via" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6l7.6-4.8z" fill="currentColor"/></svg><svg class="pausa" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.4 3h2.6v10H4.4zM9 3h2.6v10H9z" fill="currentColor"/></svg></button>
+          </figure>
+        </li>
+        <li class="visuale">
+          <div class="testo"><span class="n" aria-hidden="true">6</span><h3>El tiempo</h3><p>Desliza el panel hacia un lado para ver el tiempo hora a hora: cielo, temperatura, viento y rachas, lluvia. <strong>En el mapa, activa viento, rachas, temperatura u olas</strong> y lee su valor en tu punto.</p></div>
+          <figure class="schermo">
+            <div class="iphone verso-sx"><div class="vetro"><video muted loop playsinline preload="none" poster="/app/video/06-meteo-poster.webp" aria-label="El tiempo: la previsión hora a hora en el panel, luego viento, rachas, temperatura y olas en el mapa">
+              <source src="/app/video/06-meteo.webm" type="video/webm"><source src="/app/video/06-meteo.mp4" type="video/mp4">
             </video></div></div>
             <button class="gioca" type="button" hidden aria-label="Reproducir el vídeo"><svg class="via" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6l7.6-4.8z" fill="currentColor"/></svg><svg class="pausa" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.4 3h2.6v10H4.4zM9 3h2.6v10H9z" fill="currentColor"/></svg></button>
           </figure>
@@ -561,18 +575,19 @@ p { text-wrap: pretty; }
     <div class="riga-pag">
       <p class="occhiello">Cobertura</p>
       <h2>Dónde funciona</h2>
-      <p class="intro">NimbuScope lee actualmente las capas de nubes de tres modelos meteorológicos. Cada uno cubre su zona, con su resolución.</p>
+      <p class="intro">NimbuScope lee actualmente las capas de nubes de cuatro modelos meteorológicos. Cada uno cubre su zona, con su resolución.</p>
       <div class="mappe">
-        <figure class="mappa"><div data-mappa="europa"></div><figcaption>Europa, con Reino Unido e Irlanda a 2&nbsp;km</figcaption></figure>
+        <figure class="mappa"><div data-mappa="europa"></div><figcaption>Europa, con Reino Unido e Irlanda a 2&nbsp;km, Francia y los Alpes a 2,5&nbsp;km</figcaption></figure>
         <figure class="mappa"><div data-mappa="america"></div><figcaption>Estados Unidos</figcaption></figure>
       </div>
       <ul class="modelli">
         <li><span class="nome">ICON-EU</span><span class="chi">Deutscher Wetterdienst</span><span class="km">7&nbsp;km</span><span class="zona">Europa</span></li>
         <li><span class="nome">UKV</span><span class="chi">Met Office</span><span class="km">2&nbsp;km</span><span class="zona">Reino Unido e Irlanda</span></li>
+        <li><span class="nome">AROME</span><span class="chi">Météo-France</span><span class="km">2,5&nbsp;km</span><span class="zona">Francia, Benelux, Alpes, Córcega y Cerdeña</span></li>
         <li><span class="nome">HRRR</span><span class="chi">NOAA</span><span class="km">3&nbsp;km</span><span class="zona">Estados Unidos</span></li>
       </ul>
       <div class="annunci">
-        <p class="annuncio"><span class="grande">Nueva previsión <strong>cada 3&nbsp;horas</strong></span> <span class="sotto">Ocho actualizaciones al día, para ICON-EU, UKV y HRRR.</span></p>
+        <p class="annuncio"><span class="grande">Nueva previsión <strong>cada 3&nbsp;horas</strong></span> <span class="sotto">Ocho actualizaciones al día, para ICON-EU, UKV, AROME y HRRR.</span></p>
         <p class="annuncio"><span class="grande">Vienen nuevos modelos</span> <span class="sotto">Trabajamos sin parar para traer más modelos meteorológicos a NimbuScope: más lugares, más detalle.</span></p>
       </div>
     </div>

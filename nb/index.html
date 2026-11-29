@@ -275,6 +275,7 @@ p { text-wrap: pretty; }
 .m-terra { fill: var(--terra-mappa); }
 .m-zona { fill: var(--oro); fill-opacity: .06; stroke: var(--oro); stroke-opacity: .75; stroke-width: 1.2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 .m-ukv { fill-opacity: .14; stroke-dasharray: 4 3; }
+.m-arome { fill-opacity: .14; stroke-dasharray: 1 3; }
 .m-nome { fill: var(--testo); font: 400 19px var(--testo-font); text-anchor: middle; paint-order: stroke; stroke: var(--notte-2); stroke-width: 4px; stroke-opacity: .6; }
 .m-nome.m-dx { text-anchor: end; }
 .modelli { margin-top: 44px; padding: 0; list-style: none; border-top: 1px solid var(--filo); }
@@ -360,6 +361,10 @@ p { text-wrap: pretty; }
   .passi { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
   .idea-testi { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .mappe { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: end; }
+  .mappe { grid-template-rows: auto auto; row-gap: 0; }
+  .mappa { display: grid; grid-row: span 2; grid-template-rows: subgrid; align-self: stretch; }
+  .mappa > div { align-self: end; }
+  .mappa figcaption { align-self: start; }
   .autore { grid-template-columns: 360px minmax(0, 1fr); gap: 56px; align-items: center; }
   .modelli li { grid-template-columns: 9rem 1fr 6rem minmax(0, 1.4fr); grid-template-areas: "nome chi km zona"; align-items: baseline; }
   .modelli .km { justify-self: start; }
@@ -484,8 +489,8 @@ p { text-wrap: pretty; }
     <div class="riga-pag">
       <div class="app-testa">
         <p class="occhiello">I appen</p>
-        <h2>Én solnedgang, fem visninger</h2>
-        <p class="intro">Fem måter å lese den samme soloppgangen eller solnedgangen på. Flytt klokkeslettet, så følger alle visningene med, minutt for minutt.</p>
+        <h2>Én solnedgang, seks visninger</h2>
+        <p class="intro">Seks måter å lese den samme soloppgangen eller solnedgangen på. Flytt klokkeslettet, så følger alle visningene med, minutt for minutt.</p>
       </div>
       <ol class="visuali">
         <li class="visuale">
@@ -522,10 +527,19 @@ p { text-wrap: pretty; }
           </figure>
         </li>
         <li class="visuale">
-          <div class="testo"><span class="n" aria-hidden="true">5</span><h3>Modeller</h3><p>Hvilken værmodell appen bruker på stedet ditt, og hva de andre sier. Her ser UKV på 2&nbsp;km en skybanke av lave skyer 46&nbsp;km unna som ICON-EU på 7&nbsp;km ikke ser. <strong>Bytt modell, så endrer vurderingen, lysminuttene og skyene på kartet seg med den.</strong> Velg en selv eller la den stå på automatisk, som bruker den mest detaljerte modellen som dekker stedet ditt. Appen sier også fra når neste oppdatering kommer.</p></div>
+          <div class="testo"><span class="n" aria-hidden="true">5</span><h3>Modeller</h3><p>Hvilken værmodell appen bruker på stedet ditt, og hva de andre sier. Her ser UKV på 2&nbsp;km en skybanke av lave skyer 46&nbsp;km unna som ICON-EU på 7&nbsp;km ikke ser. <strong>Bytt modell, så endrer vurderingen, lysminuttene og skyene på kartet seg med den.</strong> Velg en selv eller la den stå på automatisk, som bruker den anbefalte modellen for stedet ditt. Appen sier også fra når neste oppdatering kommer.</p></div>
           <figure class="schermo">
             <div class="iphone verso-dx"><div class="vetro"><video muted loop playsinline preload="none" poster="/app/video/05-modelli-poster.webp" aria-label="Bytte fra UKV på 2 km til ICON-EU på 7 km: vurderingen går fra blokkert til ingen blokkering og skyene på kartet endrer seg, så tilbake til automatisk">
               <source src="/app/video/05-modelli.webm" type="video/webm"><source src="/app/video/05-modelli.mp4" type="video/mp4">
+            </video></div></div>
+            <button class="gioca" type="button" hidden aria-label="Spill av videoen"><svg class="via" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6l7.6-4.8z" fill="currentColor"/></svg><svg class="pausa" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.4 3h2.6v10H4.4zM9 3h2.6v10H9z" fill="currentColor"/></svg></button>
+          </figure>
+        </li>
+        <li class="visuale">
+          <div class="testo"><span class="n" aria-hidden="true">6</span><h3>Været</h3><p>Sveip panelet til siden for å se været time for time: himmel, temperatur, vind og vindkast, regn. <strong>På kartet slår du på vind, vindkast, temperatur eller bølger</strong> og leser verdien på stedet ditt.</p></div>
+          <figure class="schermo">
+            <div class="iphone verso-sx"><div class="vetro"><video muted loop playsinline preload="none" poster="/app/video/06-meteo-poster.webp" aria-label="Været: prognosen time for time i panelet, så vind, vindkast, temperatur og bølger på kartet">
+              <source src="/app/video/06-meteo.webm" type="video/webm"><source src="/app/video/06-meteo.mp4" type="video/mp4">
             </video></div></div>
             <button class="gioca" type="button" hidden aria-label="Spill av videoen"><svg class="via" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6l7.6-4.8z" fill="currentColor"/></svg><svg class="pausa" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.4 3h2.6v10H4.4zM9 3h2.6v10H9z" fill="currentColor"/></svg></button>
           </figure>
@@ -561,18 +575,19 @@ p { text-wrap: pretty; }
     <div class="riga-pag">
       <p class="occhiello">Dekning</p>
       <h2>Hvor det fungerer</h2>
-      <p class="intro">NimbuScope leser foreløpig skylagene fra tre værmodeller. Hver dekker sitt eget område, med sin egen oppløsning.</p>
+      <p class="intro">NimbuScope leser foreløpig skylagene fra fire værmodeller. Hver dekker sitt eget område, med sin egen oppløsning.</p>
       <div class="mappe">
-        <figure class="mappa"><div data-mappa="europa"></div><figcaption>Europa, med Storbritannia og Irland på 2&nbsp;km</figcaption></figure>
+        <figure class="mappa"><div data-mappa="europa"></div><figcaption>Europa, med Storbritannia og Irland på 2&nbsp;km, Frankrike og Alpene på 2,5&nbsp;km</figcaption></figure>
         <figure class="mappa"><div data-mappa="america"></div><figcaption>USA</figcaption></figure>
       </div>
       <ul class="modelli">
         <li><span class="nome">ICON-EU</span><span class="chi">Deutscher Wetterdienst</span><span class="km">7&nbsp;km</span><span class="zona">Europa</span></li>
         <li><span class="nome">UKV</span><span class="chi">Met Office</span><span class="km">2&nbsp;km</span><span class="zona">Storbritannia og Irland</span></li>
+        <li><span class="nome">AROME</span><span class="chi">Météo-France</span><span class="km">2,5&nbsp;km</span><span class="zona">Frankrike, Benelux, Alpene, Korsika og Sardinia</span></li>
         <li><span class="nome">HRRR</span><span class="chi">NOAA</span><span class="km">3&nbsp;km</span><span class="zona">USA</span></li>
       </ul>
       <div class="annunci">
-        <p class="annuncio"><span class="grande">Ny prognose <strong>hver 3.&nbsp;time</strong></span> <span class="sotto">Åtte oppdateringer i døgnet, for både ICON-EU, UKV og HRRR.</span></p>
+        <p class="annuncio"><span class="grande">Ny prognose <strong>hver 3.&nbsp;time</strong></span> <span class="sotto">Åtte oppdateringer i døgnet, for ICON-EU, UKV, AROME og HRRR.</span></p>
         <p class="annuncio"><span class="grande">Nye modeller er på vei</span> <span class="sotto">Vi jobber hele tiden med å få flere værmodeller inn i NimbuScope: flere steder, finere detaljer.</span></p>
       </div>
     </div>
